@@ -53,7 +53,7 @@ function label(text,x,y,z,scale=1){const c=document.createElement('canvas');c.wi
 label('DÜRÜM  90₺',3.5,3,-4.55,1);label('AYRAN  25₺',3.5,2.5,-4.55,1);
 // street exterior
 box(12,.12,4,mat(0x77736c),0,.02,7);
-const menu=['Çiğ köfte','Lavaş','Marul','Limon','Mor lahana','Doritos','Burger sos','Nar ekşisi','Turşu'];function makeOrder(){return ['Çiğ köfte','Lavaş',...menu.slice(2).sort(()=>Math.random()-.5).slice(0,2+Math.floor(Math.random()*3))]}
+const menu=['Çiğ köfte','Lavaş','Marul','Limon','Mor lahana','Doritos','Burger sos','Nar ekşisi','Turşu'];function makeOrder(){const extras=['Marul','Limon','Mor lahana','Doritos','Burger sos','Nar ekşisi','Turşu'];return ['Çiğ köfte','Lavaş',...extras.sort(()=>Math.random()-.5).slice(0,2+Math.floor(Math.random()*3))]}
 const customers=[];const skin=mat(0xc98f68),shirtMats=[mat(0x356b8c),mat(0x8a4b37),mat(0x526b43)];
 function makeCustomer(x,z,i){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.75,4,8),shirtMats[i%3]);body.position.y=.85;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.23,16,12),skin);head.position.y=1.48;g.add(head);const legs=mat(0x343b4a);for(const dx of [-.13,.13]){const l=new THREE.Mesh(new THREE.BoxGeometry(.13,.55,.15),legs);l.position.set(dx,.28,0);g.add(l)}g.position.set(x,0,z);scene.add(g);customers.push({g,phase:Math.random()*5,served:false,state:'walk',order:makeOrder(),targetX:0,targetZ:.15})}
 makeCustomer(3.8,4.2,0);
